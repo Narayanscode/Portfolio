@@ -105,6 +105,141 @@
   color: #333;
 }
 
+.resume-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.76);
+}
+
+.resume-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 100%);
+  max-height: 92vh;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e8e8e8;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+}
+
+.resume-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  color: #fff;
+  background: #252525;
+}
+
+.resume-toolbar h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.resume-toolbar > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.resume-download,
+.resume-close {
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #f39c12;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.resume-download {
+  padding: 9px 13px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.resume-close {
+  width: 36px;
+  height: 36px;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.resume-download:hover,
+.resume-close:hover {
+  background: #d98400;
+}
+
+.resume-page {
+  width: min(820px, 100%);
+  margin: 20px auto;
+  padding: 38px 48px;
+  overflow-y: auto;
+  color: #222;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.resume-page h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.resume-page .resume-contact,
+.resume-page .resume-links {
+  margin: 4px 0;
+  text-align: center;
+}
+
+.resume-page .resume-links {
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.resume-page h2 {
+  margin: 15px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #444;
+  font-size: 14px;
+}
+
+.resume-page h3 {
+  margin: 9px 0 2px;
+  font-size: 13px;
+}
+
+.resume-page p {
+  margin: 4px 0;
+}
+
+.resume-page ul {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+
+.resume-page li {
+  margin-bottom: 3px;
+}
+
+.resume-date {
+  float: right;
+  font-weight: 600;
+}
+
 .profile-pic {
   justify-content: center;
 }
@@ -195,6 +330,21 @@
     width: 65%;  
     max-width: none;  
   }  
+
+  .resume-overlay {
+    padding: 10px;
+  }
+
+  .resume-dialog {
+    max-height: 96vh;
+  }
+
+  .resume-page {
+    width: 100%;
+    margin: 0;
+    padding: 26px 22px;
+    font-size: 12px;
+  }
 }
 
 
@@ -231,6 +381,27 @@
     padding: 6px 3%; 
   }  
 
+  .resume-toolbar {
+    padding: 10px;
+  }
+
+  .resume-toolbar h2 {
+    font-size: 16px;
+  }
+
+  .resume-download {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  .resume-toolbar > div {
+    gap: 7px;
+  }
+
+  .resume-page {
+    padding: 22px 16px;
+    font-size: 11px;
+  }
   
 }
 
