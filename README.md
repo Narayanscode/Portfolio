@@ -9,11 +9,20 @@ Welcome to my portfolio! This React-based website is designed to showcase my jou
 - **Home:** A brief introduction and an overview of who I am.
 - **Education & Experience:** Highlights of my academic background and professional experiences.
 - **Skills:** A comprehensive list of my technical and interpersonal skills.
+- **Certifications:** Professional certificates and internship completion records, with direct certificate view links.
 - **Projects:** Detailed descriptions of my key projects, including technologies used and links to GitHub repositories.
 - **Contact:** A user-friendly way to get in touch with me for collaborations or opportunities.
 
+## Internship Certificate
+- **Organization:** Blackbucks Education Pvt. Ltd.
+- **Program:** 12-Week Short-Term Internship in Full Stack Software Developer (MERN)
+- **Duration:** 1 June 2026 to 31 July 2026
+- **Certificate ID:** BBEDP2026SIP00080
+- **Certificate Date:** 4 August 2026
+
 ## 🛠️ Technologies Used
 - **Frontend:** React.js
+
 - **Styling:** CSS, Bootstrap
 - **Hosting:** GitHub Pages
 
