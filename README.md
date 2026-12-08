@@ -44,12 +44,13 @@ npm run preview
 
 ## Deployment
 
-The repository uses GitHub Actions to build and deploy the `main` branch to GitHub Pages.
+The repository deploys the production build from the `gh-pages` branch.
 
-1. Push changes to `main`.
-2. Open the repository's **Actions** tab.
-3. Run or wait for the **Deploy Portfolio to GitHub Pages** workflow.
-4. In **Settings > Pages**, select **GitHub Actions** as the build and deployment source.
+```powershell
+npm run deploy
+```
+
+This command builds the project and publishes `dist` to `gh-pages`. GitHub Pages is configured to serve from the `gh-pages` branch at the repository root.
 
 The Vite base path is configured for `/Portfolio/` in `vite.config.js`.
 
