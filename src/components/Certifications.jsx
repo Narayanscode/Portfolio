@@ -9,6 +9,8 @@ import cert3 from '../assets/certificate3.png';
 import cert4 from '../assets/certificate4.jpeg';
 import cert5 from '../assets/certificate5.jpeg';
 import cert6 from '../assets/certificate6.jpeg';
+import cert7Image from '../assets/certificate7.jpg';
+import cert7Pdf from '../assets/certificate7.pdf';
 
 const certificationsData = [
   {
@@ -17,7 +19,7 @@ const certificationsData = [
     date: "10 January, 2026",
     description: "Certificate of Participation for participating 24 hours hackathon of Byte Quest - AI Coding challenge.",
     image: cert1,
-    credential: "#"
+    credential: cert1
   },
   {
     title: "Certificate of completion - GEN AI NASSCOM",
@@ -25,7 +27,7 @@ const certificationsData = [
     date: "09 February, 2026",
     description: "Certificate of completion - GEN AI NASSCOM course under the Skill Development Program ",
     image: cert2,
-    credential: "#"
+    credential: cert2
   },
   {
     title: "Getting Started with Artificial Intelligence",
@@ -33,7 +35,7 @@ const certificationsData = [
     date: "21 February, 2025",
     description: "Certificate of completion - Getting Started with Artificial Intelligence course offered by IBM SkillsBuild, covering AI fundamentals, applications, and ethical considerations.",
     image: cert3,
-    credential: "#"
+    credential: cert3
   },
   {
     title: "MYSQL Bootcamp ",
@@ -41,7 +43,7 @@ const certificationsData = [
     date: "21 April,2025",
     description: "MySQL Bootcamp - Comprehensive training on MySQL database management",
     image: cert4,
-    credential: "#"
+    credential: cert4
   },
   {
     title: "Course Completion Certificate - Introduction to Prompt Engineering",
@@ -49,7 +51,7 @@ const certificationsData = [
     date: "25 April,2024",
     description: "Course Completion Certificate - Introduction to Prompt Engineering Offered by IBM",
     image: cert5,
-    credential: "#"
+    credential: cert5
   },
   {
     title: "Course Completion Certificate - Excel for Beginners",
@@ -57,7 +59,15 @@ const certificationsData = [
     date: "25 April,2024",
     description: "Course Completion Certificate - Excel for Beginners Offered by DavidsonX , an online learning initiative of Davidson College",
     image: cert6,
-    credential: "#"
+    credential: cert6
+  },
+  {
+    title: "12-Week Short-Term Internship - Full Stack Software Developer (MERN)",
+    issuer: "BLACKBUCKS EDUCATION PVT. LTD.",
+    date: "04 August, 2026",
+    description: "Successfully completed a 12-week MERN stack internship from 1 June to 31 July 2026, gaining hands-on experience through structured training, practical assignments, and project-based learning conducted under APSCHE guidelines.",
+    image: cert7Image,
+    credential: cert7Pdf
   },
 ];
 
