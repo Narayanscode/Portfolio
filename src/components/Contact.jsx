@@ -1,10 +1,9 @@
-import React from "react";
 import "./Contact.css";
 
 export default function Contact({isNightMode}) {
   return (
     <section className={`contact-section ${isNightMode ? 'night-mode' : 'day-mode'}`} id="contact">
-      <h2 className="contact-title">Let's Connect</h2>
+      <h2 className="contact-title">Let&apos;s Connect</h2>
       <div className="contact-container">
         {/* Contact Form */}
         <form
@@ -68,7 +67,7 @@ export default function Contact({isNightMode}) {
         <p>
           Made with ❤️ by <strong>Narayan Sharma</strong>
         </p>
-        <p>© 2025 All Rights Reserved</p>
+        <p>© 2026 All Rights Reserved</p>
       </div>
     </section>
   );

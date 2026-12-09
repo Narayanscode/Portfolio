@@ -1,10 +1,8 @@
-import React from 'react';
 import './projects.css'; // Include the custom styles
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { faGlobe } from '@fortawesome/free-solid-svg-icons';
 import { faCheckCircle, faSpinner } from '@fortawesome/free-solid-svg-icons';
-import gfgLogo from '../assets/gfgLogo.png';
 
 import pro6 from '../assets/pro6.png';
 import healthAiAssistant from '../assets/healthAiAssistant.png';

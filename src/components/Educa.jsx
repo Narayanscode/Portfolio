@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "./educa.css";
 
 export default function Educa({isNightMode}) {

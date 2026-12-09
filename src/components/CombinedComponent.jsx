@@ -1,4 +1,3 @@
-import React from "react";
 import Educa from "./Educa";
 import CodingProfiles from "./CodingProfiles";
 import "./combinedComponent.css";

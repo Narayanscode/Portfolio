@@ -3,13 +3,14 @@ import "./home.css";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
+const texts = [
+  "Software Engineer",
+  "AI Enthusiast",
+  "Web Developer",
+  "Tech Explorer",
+];
+
 export default function Home({ isNightMode }) {
-  const texts = [
-    "Software Engineer",
-    "AI Enthusiast",
-    "Web Developer",
-    "Tech Explorer",
-  ];
   const [currentText, setCurrentText] = useState(texts[0]);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -97,7 +98,7 @@ export default function Home({ isNightMode }) {
         <section className="intro">
           <h2 className="welcome">Welcome to my portfolio website!</h2>
           <h1 className="hero">
-            Hey folks, I'm <span className="hero2">{currentText}</span>
+            Hey folks, I&apos;m <span className="hero2">{currentText}</span>
           </h1>
           <h2 className="aboutme">
             I am Narayan Sharma, a passionate Software Engineer in the making
