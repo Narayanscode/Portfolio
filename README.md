@@ -1,20 +1,24 @@
 # Narayan Sharma Portfolio
 
-A responsive personal portfolio built with React and Vite to showcase my profile, education, skills, certifications, projects, and contact information.
+[![Live Portfolio](https://img.shields.io/badge/Live-Portfolio-0A66C2?style=for-the-badge)](https://narayanscode.github.io/Portfolio/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+
+A responsive personal portfolio built with React and Vite to showcase Narayan Sharma's profile, education, experience, skills, certifications, coding profiles, projects, and contact information.
 
 ## Live Website
 
 [https://narayanscode.github.io/Portfolio/](https://narayanscode.github.io/Portfolio/)
 
-## Sections
+## Highlights
 
-- **Home:** Introduction and professional summary
-- **Education and Experience:** Academic background and work experience
-- **Skills:** Technologies and technical skills
-- **Coding Profiles:** Competitive programming and developer profile links
-- **Certifications:** Certificates and internship records
-- **Projects:** Project descriptions, technologies, and source links
-- **Contact:** Contact information and collaboration options
+- Responsive single-page portfolio
+- Education and professional experience
+- Technical skills and coding profiles
+- Internship and certification records
+- Project cards with live and source-code links
+- Downloadable resume
+- GitHub Pages deployment
 
 ## Technologies
 
@@ -25,6 +29,7 @@ A responsive personal portfolio built with React and Vite to showcase my profile
 - Material UI
 - Font Awesome
 - GitHub Pages
+- ESLint
 
 ## Local Development
 
@@ -35,7 +40,9 @@ npm install
 npm run dev
 ```
 
-Create a production build:
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+
+## Production Build
 
 ```powershell
 npm run build
@@ -44,15 +51,19 @@ npm run preview
 
 ## Deployment
 
-The repository deploys the production build from the `gh-pages` branch.
+The repository uses the `gh-pages` npm package to publish the Vite `dist` directory:
 
 ```powershell
 npm run deploy
 ```
 
-This command builds the project and publishes `dist` to `gh-pages`. GitHub Pages is configured to serve from the `gh-pages` branch at the repository root.
+This runs `npm run build` first and pushes the generated site to the `gh-pages` branch. GitHub Pages should be configured to serve from:
 
-The Vite base path is configured for `/Portfolio/` in `vite.config.js`.
+- **Source:** Deploy from a branch
+- **Branch:** `gh-pages`
+- **Folder:** `/ (root)`
+
+The Vite base path is configured as `/Portfolio/` in `vite.config.js`.
 
 ## Project Structure
 
