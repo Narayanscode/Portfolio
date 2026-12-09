@@ -1,6 +1,7 @@
 import myPic from "../assets/narayan.jpg";
 import "./home.css";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 export default function Home({ isNightMode }) {
   const texts = [
@@ -12,6 +13,26 @@ export default function Home({ isNightMode }) {
   const [currentText, setCurrentText] = useState(texts[0]);
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const profileRef = useRef(null);
+
+  const handleProfileMove = (event) => {
+    if (!profileRef.current || isMobile) return;
+    const rect = profileRef.current.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    profileRef.current.style.setProperty("--tilt-x", `${x * 12}deg`);
+    profileRef.current.style.setProperty("--tilt-y", `${y * -12}deg`);
+  };
+
+  const resetProfileTilt = () => {
+    if (!profileRef.current) return;
+    profileRef.current.style.setProperty("--tilt-x", "0deg");
+    profileRef.current.style.setProperty("--tilt-y", "0deg");
+  };
+
+  const openResume = () => {
+    setIsResumeOpen(true);
+  };
 
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
@@ -62,7 +83,14 @@ export default function Home({ isNightMode }) {
       className={`home ${isNightMode ? "night-mode" : "day-mode"}`}
     >
       <div className={`home-container ${isMobile ? "mobile" : ""}`}>
-        <div className="profile-pic">
+        <div
+          className="profile-pic"
+          ref={profileRef}
+          onMouseMove={handleProfileMove}
+          onMouseLeave={resetProfileTilt}
+        >
+          <span className="profile-orbit profile-orbit-one" aria-hidden="true" />
+          <span className="profile-orbit profile-orbit-two" aria-hidden="true" />
           <img src={myPic} alt="Narayan Sharma" />
         </div>
 
@@ -78,18 +106,19 @@ export default function Home({ isNightMode }) {
           </h2>
 
           <div className="buttons">
-            <button className="quote-btn" onClick={() => setIsResumeOpen(true)}>
+            <button className="quote-btn" type="button" onClick={openResume}>
               View My Resume
             </button>
-            <button className="quote-btn" onClick={scrollToContact}>
+            <button className="quote-btn" type="button" onClick={scrollToContact}>
               Connect
             </button>
           </div>
         </section>
       </div>
-      {isResumeOpen && (
+      {isResumeOpen && createPortal(
         <div
           className="resume-overlay"
+          role="presentation"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               setIsResumeOpen(false);
@@ -248,7 +277,8 @@ export default function Home({ isNightMode }) {
               </ul>
             </article>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </main>
   );
