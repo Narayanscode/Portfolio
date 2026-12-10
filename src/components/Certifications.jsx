@@ -98,7 +98,13 @@ const Certifications = ({ isNightMode }) => {
         {certificationsData.map((cert, index) => (
           <div className="certification-card" key={index}>
             <div className="cert-image-wrapper" onClick={() => handleImageClick(cert)}>
-              <img src={cert.image} alt={cert.title} className="cert-image" />
+              <img
+                src={cert.image}
+                alt={cert.title}
+                className="cert-image"
+                loading="lazy"
+                decoding="async"
+              />
               <div className="cert-image-overlay">Click to view full size</div>
             </div>
             <div className="cert-content">

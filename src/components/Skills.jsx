@@ -40,7 +40,13 @@ export default function Skills({isNightMode}){
           <div className="skills-container">
             {skills.map((skill, index) => (
               <div className="skill-card" key={index}>
-                <img src={skill.icon} alt={skill.name} className="skill-icon" />
+                <img
+                  src={skill.icon}
+                  alt={skill.name}
+                  className="skill-icon"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <h3>{skill.name}</h3>
               </div>
             ))}

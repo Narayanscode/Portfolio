@@ -5,7 +5,7 @@
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![GitHub Pages](https://img.shields.io/badge/Deployed-GitHub%20Pages-181717?style=for-the-badge&logo=github&logoColor=white)](https://narayanscode.github.io/Portfolio/)
 
-A responsive personal portfolio built with React and Vite. It presents my profile, education, technical skills, certifications, coding profiles, projects, downloadable resume, and contact links.
+A responsive, interactive personal portfolio built with React and Vite. It brings together my profile, education, coding profiles, technical skills, certifications, projects, resume, and contact options.
 
 ## Live Website
 
@@ -13,13 +13,15 @@ A responsive personal portfolio built with React and Vite. It presents my profil
 
 ## Portfolio Sections
 
-- **Home:** Introduction, rotating roles, profile image, resume viewer, and contact action
-- **Education:** Undergraduate education and academic history
-- **Coding Profiles:** LinkedIn, GitHub, LeetCode, GeeksforGeeks, and HackerRank
-- **Skills:** React, Node.js, Express, Java, Python, C++, MySQL, MongoDB, TensorFlow, and more
-- **Certifications:** Certificate cards with full-size previews and credential links
-- **Projects:** Portfolio website and Health Assistant AI
-- **Contact:** Email, phone, LinkedIn, and FormSubmit contact form
+- **Home:** Introduction with rotating roles, profile image, an in-page resume preview and download, and a contact action
+- **Education:** Interactive education history for undergraduate, higher-secondary, and secondary studies
+- **Coding Profiles:** Links to LinkedIn, GitHub, LeetCode, GeeksforGeeks, and HackerRank
+- **Skills:** HTML, CSS, React, Node.js, Express, Python, C++, Java, MySQL, MongoDB, TensorFlow, scikit-learn, Streamlit, PHP, and Git
+- **Certifications:** Certificate cards with enlarged previews and credential links
+- **Projects:** Portfolio website and Health Assistant AI, with source and live-site links
+- **Contact:** Email, phone, LinkedIn, and a FormSubmit contact form
+
+The interface includes a light/dark theme toggle, responsive navigation with a mobile menu, and pointer-responsive background effects on supported desktop devices.
 
 ## Featured Projects
 
@@ -51,10 +53,6 @@ A responsive React portfolio deployed with GitHub Pages.
 - GitHub Pages
 - ESLint
 
-## Recent Highlight
-
-Completed a 12-week **Short-Term Internship in Full Stack Software Developer (MERN)** with Blackbucks Education Pvt. Ltd. from 1 June 2026 to 31 July 2026.
-
 ## Local Development
 
 Requirements: Node.js 18 or newer and npm.
@@ -77,15 +75,16 @@ npm run preview
 
 ## Deployment
 
-The portfolio is configured for the GitHub Pages project URL `/Portfolio/`.
+The Vite base path is configured for the GitHub Pages project URL `/Portfolio/`.
 
-To publish the current branch manually:
+- Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
+- To deploy the current local checkout manually instead, run:
 
 ```powershell
 npm run deploy
 ```
 
-This runs the production build and pushes `dist` to the `gh-pages` branch. The repository also includes a GitHub Actions workflow for automatic deployment to GitHub Pages after changes are pushed to `main`.
+The manual command builds the site and publishes `dist` to the `gh-pages` branch. For the Actions workflow, set the repository's Pages source to **GitHub Actions** under **Settings → Pages**.
 
 In the GitHub repository settings:
 

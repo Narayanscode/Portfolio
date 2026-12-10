@@ -14,17 +14,32 @@ function App() {
   ); // Track night mode state
 
   useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return undefined;
+    }
+
+    let frameId = null;
+    let latestPointerEvent;
     const handlePointerMove = (event) => {
-      const x = (event.clientX / window.innerWidth - 0.5) * 2;
-      const y = (event.clientY / window.innerHeight - 0.5) * 2;
-      document.documentElement.style.setProperty("--scene-x", `${x * 18}px`);
-      document.documentElement.style.setProperty("--scene-y", `${y * 14}px`);
-      document.documentElement.style.setProperty("--scene-rx", `${y * -4}deg`);
-      document.documentElement.style.setProperty("--scene-ry", `${x * 5}deg`);
+      latestPointerEvent = event;
+      if (frameId !== null) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        const x = (latestPointerEvent.clientX / window.innerWidth - 0.5) * 2;
+        const y = (latestPointerEvent.clientY / window.innerHeight - 0.5) * 2;
+        document.documentElement.style.setProperty("--scene-x", `${x * 18}px`);
+        document.documentElement.style.setProperty("--scene-y", `${y * 14}px`);
+        document.documentElement.style.setProperty("--scene-rx", `${y * -4}deg`);
+        document.documentElement.style.setProperty("--scene-ry", `${x * 5}deg`);
+      });
     };
 
     window.addEventListener("pointermove", handlePointerMove);
-    return () => window.removeEventListener("pointermove", handlePointerMove);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   // Define MUI light and dark themes

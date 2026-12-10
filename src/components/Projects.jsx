@@ -68,6 +68,8 @@ const Projects = ({ isNightMode }) => {
               src={project.image}
               alt={project.title}
               className="project-image"
+              loading="lazy"
+              decoding="async"
             />
             <h2>{project.title}</h2>
             <div className="technologies">
