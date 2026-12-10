@@ -27,14 +27,14 @@ The interface includes a light/dark theme toggle, responsive navigation with a m
 
 ### Health Assistant AI
 
-An AI-powered personal health assistant built with Next.js 15, TypeScript, Firebase, Google Gemini, Tailwind CSS, and Shadcn/UI.
+An AI-powered personal health assistant built with Next.js 15, TypeScript, Firebase, Google Gemini, Tailwind CSS, and Shadcn/UI. The public homepage is viewable without signing in; Google sign-in is required for personal health features.
 
 - AI health chatbot and symptom analysis
 - Medical report analysis
 - Medication scheduling and health notes
 - Firebase authentication and Firestore data management
 
-**Links:** [Live website](https://health-assistant-ai-ashen.vercel.app/) · [Source code](https://github.com/Narayanscode/Health-Ai-Assistant-)
+**Links:** [Live website](https://health-assistant-ai-ashen.vercel.app/) · [Source code](https://github.com/Narayanscode/Health-Ai-Assistant-/tree/main/Health-Assistant-AI-main)
 
 ### Portfolio Website
 
