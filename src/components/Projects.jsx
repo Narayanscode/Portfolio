@@ -84,9 +84,9 @@ const Projects = ({ isNightMode }) => {
               {project.githubLink && (
                 <a
                   href={project.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="icon-link"
+                  aria-label={`View ${project.title} source code on GitHub`}
+                  title="View source code on GitHub"
                 >
                   <FontAwesomeIcon
                     icon={faGithub}
@@ -98,9 +98,9 @@ const Projects = ({ isNightMode }) => {
               {project.deploymentLink && (
                 <a
                   href={project.deploymentLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="icon-link"
+                  aria-label={`Open ${project.title} live website`}
+                  title="Open live website"
                 >
                   <FontAwesomeIcon
                     icon={faGlobe}

@@ -136,12 +136,20 @@ color: white;
     margin-top: 10px; 
     padding: 10px 0; 
     box-sizing: border-box;
+    position: relative;
+    z-index: 1;
 }
 
 .icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
     text-decoration: none;
     color: inherit;
     transition: color 0.3s ease;
+    cursor: pointer;
 }
 .icon-github-icon{
     color: inherit;
