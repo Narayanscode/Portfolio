@@ -86,12 +86,10 @@ const Projects = ({ isNightMode }) => {
                   href={project.githubLink}
                   className="icon-link"
                   aria-label={`View ${project.title} source code on GitHub`}
-                  title="View source code on GitHub"
                 >
                   <FontAwesomeIcon
                     icon={faGithub}
                     className="icon-github-icon"
-                    title="GitHub"
                   />
                 </a>
               )}
@@ -100,12 +98,10 @@ const Projects = ({ isNightMode }) => {
                   href={project.deploymentLink}
                   className="icon-link"
                   aria-label={`Open ${project.title} live website`}
-                  title="Open live website"
                 >
                   <FontAwesomeIcon
                     icon={faGlobe}
                     className="icon-deployment-icon"
-                    title="Deployed Site"
                   />
                 </a>
               )}
