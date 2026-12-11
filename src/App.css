@@ -14,6 +14,7 @@ body {
 #root {
   min-height: 100vh;
   perspective: 1200px;
+  overflow-x: clip;
 }
 
 .portfolio-app {
@@ -339,8 +340,7 @@ section {
 .quote-btn,
 .resume-download,
 .resume-close,
-.cert-link,
-.desktop-nav a {
+.cert-link {
   transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
@@ -351,17 +351,6 @@ section {
 .resume-close:hover,
 .cert-link:hover {
   transform: translateY(-4px) translateZ(8px);
-}
-
-.header {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  background: rgba(255, 255, 255, 0.82) !important;
-  border-bottom: 1px solid rgba(243, 156, 18, 0.12);
-}
-
-.night-mode .header {
-  background: rgba(51, 51, 51, 0.82) !important;
 }
 
 @media (max-width: 768px) {
@@ -375,10 +364,6 @@ section {
     animation: none;
   }
 
-  .header {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
 }
   
   .App {

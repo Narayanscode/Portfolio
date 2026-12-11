@@ -1,35 +1,35 @@
 import myPic from "../assets/narayan.jpg";
 import "./home.css";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import { ArrowDown, ArrowUpRight, Code2 } from "lucide-react";
 
-const texts = [
+const roles = [
+  "Full Stack Developer",
   "Software Engineer",
   "AI Enthusiast",
   "Web Developer",
-  "Tech Explorer",
+];
+
+const technologies = [
+  { name: "HTML5", icon: `${import.meta.env.BASE_URL}icons/html5.svg` },
+  { name: "CSS3", icon: `${import.meta.env.BASE_URL}icons/css3.svg` },
+  { name: "Java", icon: `${import.meta.env.BASE_URL}icons/java.svg` },
+  { name: "React.js", icon: `${import.meta.env.BASE_URL}icons/react.svg` },
+  { name: "JavaScript", icon: `${import.meta.env.BASE_URL}icons/javascript.svg` },
+  { name: "Python", icon: `${import.meta.env.BASE_URL}icons/python.svg` },
 ];
 
 export default function Home({ isNightMode }) {
-  const [currentText, setCurrentText] = useState(texts[0]);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typedRole, setTypedRole] = useState(roles[0]);
+  const [isDeletingRole, setIsDeletingRole] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
-  const profileRef = useRef(null);
-
-  const handleProfileMove = (event) => {
-    if (!profileRef.current || isMobile) return;
-    const rect = profileRef.current.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    profileRef.current.style.setProperty("--tilt-x", `${x * 12}deg`);
-    profileRef.current.style.setProperty("--tilt-y", `${y * -12}deg`);
-  };
-
-  const resetProfileTilt = () => {
-    if (!profileRef.current) return;
-    profileRef.current.style.setProperty("--tilt-x", "0deg");
-    profileRef.current.style.setProperty("--tilt-y", "0deg");
-  };
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   const openResume = () => {
     setIsResumeOpen(true);
@@ -43,21 +43,54 @@ export default function Home({ isNightMode }) {
   };
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentText((prevText) => {
-        const currentIndex = texts.indexOf(prevText);
-        const nextIndex = (currentIndex + 1) % texts.length;
-        return texts[nextIndex];
+    if (prefersReducedMotion) {
+      setTypedRole(roles[0]);
+      return undefined;
+    }
+
+    const currentRole = roles[roleIndex];
+    const isRoleComplete = !isDeletingRole && typedRole === currentRole;
+    const delay = isRoleComplete ? 1400 : isDeletingRole ? 38 : 82;
+    const timeout = window.setTimeout(() => {
+      if (isDeletingRole) {
+        if (typedRole.length === 0) {
+          setRoleIndex((index) => (index + 1) % roles.length);
+          setIsDeletingRole(false);
+        } else {
+          setTypedRole((role) => role.slice(0, -1));
+        }
+      } else if (typedRole.length < currentRole.length) {
+        setTypedRole(currentRole.slice(0, typedRole.length + 1));
+      } else {
+        setIsDeletingRole(true);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timeout);
+  }, [isDeletingRole, prefersReducedMotion, roleIndex, typedRole]);
+
+  useEffect(() => {
+    let frameId = null;
+    const updateScrollProgress = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(() => {
+        const scrollableHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        setScrollProgress(
+          scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0,
+        );
+        frameId = null;
       });
-    }, 3000);
+    };
 
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-
-    window.addEventListener("resize", handleResize);
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
 
     return () => {
-      clearInterval(interval);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
   }, []);
 
@@ -83,39 +116,138 @@ export default function Home({ isNightMode }) {
       id="home"
       className={`home ${isNightMode ? "night-mode" : "day-mode"}`}
     >
-      <div className={`home-container ${isMobile ? "mobile" : ""}`}>
-        <div
-          className="profile-pic"
-          ref={profileRef}
-          onMouseMove={handleProfileMove}
-          onMouseLeave={resetProfileTilt}
+      <div
+        className="scroll-progress"
+        role="progressbar"
+        aria-label="Page scroll progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(scrollProgress * 100)}
+      >
+        <span style={{ transform: `scaleX(${scrollProgress})` }} />
+      </div>
+      <div className="home-container">
+        <motion.div
+          className="hero-visual"
+          initial={prefersReducedMotion ? false : { opacity: 0, x: -28, scale: 0.96 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="profile-orbit profile-orbit-one" aria-hidden="true" />
-          <span className="profile-orbit profile-orbit-two" aria-hidden="true" />
-          <img src={myPic} alt="Narayan Sharma" />
-        </div>
+          <div className="hero-particles" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+          <div
+            className="profile-pic"
+          >
+            <span className="profile-orbit profile-orbit-one" aria-hidden="true" />
+            <span className="profile-orbit profile-orbit-two" aria-hidden="true" />
+            <div className="profile-image-frame">
+              <img src={myPic} alt="Narayan Sharma" />
+            </div>
+            <div className="tech-orbit">
+              {technologies.map((technology, index) => {
+                const angle = (index * 360) / technologies.length;
+                return (
+                  <div
+                    className="tech-float"
+                    key={technology.name}
+                    role="img"
+                    aria-label={technology.name}
+                    style={{
+                      "--orbit-angle": `${angle}deg`,
+                      "--orbit-counter-angle": `${-angle}deg`,
+                    }}
+                  >
+                    <div className="tech-badge">
+                      <img src={technology.icon} alt="" />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="visual-caption">
+            <span className="caption-dot" />
+            Building thoughtful digital experiences
+          </div>
+        </motion.div>
 
-        <section className="intro">
-          <h2 className="welcome">Welcome to my portfolio website!</h2>
-          <h1 className="hero">
-            Hey folks, I&apos;m <span className="hero2">{currentText}</span>
+        <motion.section
+          className="intro"
+          aria-labelledby="hero-title"
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="welcome">WELCOME TO MY DIGITAL WORLD</p>
+          <div className="availability-badge">
+            <span className="availability-dot" />
+            Open to Opportunities
+          </div>
+          <h1 className="hero" id="hero-title">
+            Hey, I&apos;m <span className="hero-name">Narayan Sharma</span>
           </h1>
-          <h2 className="aboutme">
-            I am Narayan Sharma, a passionate Software Engineer in the making
-            with interests in AI, Web Development, and building creative
-            projects.
-          </h2>
+          <p className="hero-role">
+            <Code2 aria-hidden="true" />
+            <span>{typedRole}</span>
+            <span className="typing-caret" aria-hidden="true" />
+          </p>
+          <p className="aboutme">
+            I build modern web applications, explore artificial intelligence
+            and turn creative ideas into practical digital experiences.
+          </p>
 
           <div className="buttons">
-            <button className="quote-btn" type="button" onClick={openResume}>
-              View My Resume
+            <button className="quote-btn resume-cta" type="button" onClick={openResume}>
+              View My Resume <ArrowUpRight aria-hidden="true" />
             </button>
-            <button className="quote-btn" type="button" onClick={scrollToContact}>
-              Connect
+            <a className="quote-btn projects-cta" href="#projects">
+              Explore My Projects <ArrowDown aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="hero-footer">
+            <div className="hero-socials" aria-label="Social profiles">
+              <a
+                href="https://github.com/Narayanscode"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile (opens in a new tab)"
+              >
+                <FontAwesomeIcon icon={faGithub} aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/narayan-sharma-8b39852b4/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile (opens in a new tab)"
+              >
+                <FontAwesomeIcon icon={faLinkedin} aria-hidden="true" />
+              </a>
+              <a
+                href="https://leetcode.com/u/_narayan_sharma/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode profile (opens in a new tab)"
+              >
+                <Code2 aria-hidden="true" />
+              </a>
+            </div>
+            <button className="connect-link" type="button" onClick={scrollToContact}>
+              Let&apos;s connect <ArrowUpRight aria-hidden="true" />
             </button>
           </div>
-        </section>
+        </motion.section>
       </div>
+      <a className="scroll-cue" href="#projects">
+        <span>Scroll to explore</span>
+        <ArrowDown aria-hidden="true" />
+      </a>
       {isResumeOpen && createPortal(
         <div
           className="resume-overlay"
